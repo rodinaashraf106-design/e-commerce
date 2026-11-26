@@ -1,5 +1,5 @@
-
 import Link from "next/link";
+import type { Category } from "@/types/product";
 import {
   ShoppingCart,
   Search,
@@ -15,7 +15,19 @@ import {
   Menu,
 } from "lucide-react";
 
-export default function Navbar() {
+async function getCategories() {
+  try {
+    const res = await fetch("https://ecommerce.routemisr.com/api/v1/categories");
+    const data = await res.json();
+    return (data.data || []) as Category[];
+  } catch {
+    return [] as Category[];
+  }
+}
+
+export default async function Navbar() {
+  const categories = await getCategories();
+
   return (
     <header className="w-full bg-white text-[#21313c]">
 
@@ -142,9 +154,32 @@ export default function Navbar() {
             Shop
           </Link>
 
-          <div className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded hover:text-[#0aad0a] px-2 py-2 font-[Arial,sans-serif] text-[14px] font-medium leading-5 text-[#6A7282] xl:text-base">
-            Categories
-            <ChevronDown size={15} />
+          <div className="group relative shrink-0">
+            <Link
+              href="/categories"
+              className="flex items-center gap-1 whitespace-nowrap rounded px-2 py-2 font-[Arial,sans-serif] text-[14px] font-medium leading-5 text-[#6A7282] hover:text-[#0aad0a] xl:text-base"
+            >
+              Categories
+              <ChevronDown size={15} />
+            </Link>
+
+            <div className="invisible absolute left-0 top-full z-50 w-56 rounded-lg border border-gray-200 bg-white py-2 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100">
+              {categories.map((category) => (
+                <Link
+                  key={category._id}
+                  href={`/shop?category=${category._id}`}
+                  className="block px-4 py-2 font-[Arial,sans-serif] text-sm text-[#6A7282] hover:bg-[#F0FDF4] hover:text-[#0aad0a]"
+                >
+                  {category.name}
+                </Link>
+              ))}
+              <Link
+                href="/categories"
+                className="block border-t border-gray-100 px-4 py-2 text-sm font-semibold text-[#0aad0a] hover:bg-[#F0FDF4]"
+              >
+                View all categories
+              </Link>
+            </div>
           </div>
 
           <Link

@@ -7,7 +7,13 @@ import type { Product, Category, Brand } from "@/types/product";
 const API = "https://ecommerce.routemisr.com/api/v1";
 const PER_PAGE = 12;
 
-export default function ShopContent({ initialSearch }: { initialSearch: string }) {
+export default function ShopContent({
+  initialSearch,
+  initialCategory = "",
+}: {
+  initialSearch: string;
+  initialCategory?: string;
+}) {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [brands, setBrands] = useState<Brand[]>([]);
@@ -15,7 +21,7 @@ export default function ShopContent({ initialSearch }: { initialSearch: string }
   const [error, setError] = useState("");
 
   const [search, setSearch] = useState(initialSearch);
-  const [selectedCats, setSelectedCats] = useState<string[]>([]);
+  const [selectedCats, setSelectedCats] = useState<string[]>(initialCategory ? [initialCategory] : []);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");

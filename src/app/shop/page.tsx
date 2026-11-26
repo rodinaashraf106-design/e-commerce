@@ -6,6 +6,8 @@ export default async function ShopPage(props: PageProps<"/shop">) {
   const searchParams = await props.searchParams;
   const search = typeof searchParams.search === "string" ? searchParams.search : "";
 
+  const category = typeof searchParams.category === "string" ? searchParams.category : "";
+
   return (
     <main>
       <PageHeader
@@ -14,7 +16,7 @@ export default async function ShopPage(props: PageProps<"/shop">) {
         icon={<Package size={24} />}
       />
       <div className="mx-auto w-full max-w-[1200px] px-4 py-6 text-[#364153]">
-        <ShopContent initialSearch={search} />
+        <ShopContent key={category} initialSearch={search} initialCategory={category} />
       </div>
     </main>
   );
